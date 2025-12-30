@@ -1,10 +1,8 @@
 import { Module } from '@nestjs/common';
-import { ApiGatewayController } from './api-gateway.controller';
-import { ApiGatewayService } from './api-gateway.service';
-
+import { ProxyModule } from './proxy/proxy.module';
+import { HealthController } from './health/health.controller';
 @Module({
-  imports: [],
-  controllers: [ApiGatewayController],
-  providers: [ApiGatewayService],
+  imports: [ProxyModule],
+  controllers: [HealthController],
 })
 export class ApiGatewayModule {}
